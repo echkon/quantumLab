@@ -46,6 +46,7 @@
   }
   .badge.peer{ border-color:#cfe0d6; background:#f2f8f4; color:#2f6b4a; }
   .badge.preprint{ border-color:#d9e3f0; background:var(--accent-soft); color:var(--accent); }
+  .badge.book{ border-color:#ecd9b8; background:#fbf3e3; color:#8a5a1f; }
 
   @media(max-width:760px){
     .pub{ grid-template-columns:1fr; gap:8px; }
@@ -71,6 +72,7 @@
         <div class="chip active" data-filter="all">All</div>
         <div class="chip" data-filter="peer">Peer-reviewed</div>
         <div class="chip" data-filter="preprint">Preprints</div>
+        <div class="chip" data-filter="book">Books</div>
       </div>
       <select id="sortSelect" class="select">
         <option value="newest">Newest first</option>
@@ -119,6 +121,7 @@
     {"fy": 2024, "type": "peer", "title": "Harnessing graph state resources for robust quantum magnetometry under noise", "authors": "Phu Trong Nguyen, Trung Kien Le, Hung Q. Nguyen, Le Bin Ho", "venue": "Scientific Reports 14, 20528 (2024)", "year": 2024, "link": "https://www.nature.com/articles/s41598-024-71365-8"},
     {"fy": 2024, "type": "peer", "title": "Quantum battery optimization through quantum machine learning techniques", "authors": "Vu Tuan Hai, Vo Minh Kiet, Le Vu Trung Duong, Pham Hoai Luan, Le Bin Ho, Yasuhiko Nakashima", "venue": "2024 21st International SoC Design Conference (ISOCC), 121-122 (2024)", "year": 2024, "link": "https://ieeexplore.ieee.org/document/10762673"},
     {"fy": 2024, "type": "peer", "title": "<qo|op>: a quantum object optimizer", "authors": "Vu Tuan Hai, Nguyen Tan Viet, Le Bin Ho", "venue": "SoftwareX 26, 101726 (2024)", "year": 2024, "link": "https://doi.org/10.1016/j.softx.2024.101726"},
+    {"fy": 2023, "type": "book", "title": "Lagrange Interpolation Approach for General Parameter-Shift Rule", "authors": "Vu Tuan Hai, Le Bin Ho", "venue": "in Quantum Computing: Circuits, Systems, Automation and Applications, edited by H. Thapliyal and T. S. Humble, Springer (2023), pp. 1\u201317. ISBN: 978-3-031-37965-9", "year": 2023, "link": ""},
     {"fy": 2023, "type": "peer", "title": "Variational quantum metrology for multiparameter estimation under dephasing noise", "authors": "Trung Kien Le, Hung Q. Nguyen, Le Bin Ho", "venue": "Scientific Reports 13, 17775 (2023)", "year": 2023, "link": "https://www.nature.com/articles/s41598-023-44786-0"},
     {"fy": 2023, "type": "peer", "title": "A stochastic evaluation of quantum Fisher information matrix with generic Hamiltonians", "authors": "Le Bin Ho", "venue": "EPJ Quantum Technology 10, 37 (2023)", "year": 2023, "link": "https://epjquantumtechnology.springeropen.com/articles/10.1140/epjqt/s40507-023-00195-w"},
     {"fy": 2023, "type": "peer", "title": "Quantum backaction effects in sequential measurements", "authors": "Le Bin Ho", "venue": "Annals of Physics 453, 169310 (2023)", "year": 2023, "link": "https://www.sciencedirect.com/science/article/pii/S0003491623000969"},
@@ -133,6 +136,7 @@
     {"fy": 2021, "type": "peer", "title": "tqix: a toolbox for quantum in X", "authors": "Le Bin Ho, Kieu Quang Tuan, Hung Q. Nguyen", "venue": "Computer Physics Communications 263, 107902 (2021)", "year": 2021, "link": "https://doi.org/10.1016/j.cpc.2021.107902"},
     {"fy": 2021, "type": "peer", "title": "Direct state measurements under state-preparation-and-measurement errors", "authors": "Kieu Quang Tuan, Hung Q. Nguyen, Le Bin Ho", "venue": "Quantum Information Processing 20, 197 (2021)", "year": 2021, "link": "https://doi.org/10.1007/s11128-021-03144-7"},
     {"fy": 2021, "type": "peer", "title": "Multiparameter quantum metrology with postselection measurements", "authors": "Le Bin Ho, Yasushi Kondo", "venue": "Journal of Mathematical Physics 62, 012102 (2021)", "year": 2021, "link": "https://doi.org/10.1063/5.0024555"},
+    {"fy": 2020, "type": "book", "title": "Hilbert Spaces: Properties and Applications", "authors": "Le Bin Ho (Editor)", "venue": "Nova Science Publishers (2020). ISBN: 978-1-53616-633-0", "year": 2020, "link": ""},
     {"fy": 2020, "type": "peer", "title": "Multiparameter quantum estimation under dephasing noise", "authors": "Le Bin Ho, Hideaki Hakoshima, Yuichiro Matsuzaki, Masayuki Matsuzaki, Yasushi Kondo", "venue": "Physical Review A 102, 022602 (2020)", "year": 2020, "link": "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.102.022602"},
     {"fy": 2020, "type": "peer", "title": "Systematic errors in direct state measurements with quantum controlled measurements", "authors": "Le Bin Ho", "venue": "Journal of Physics B: Atomic, Molecular and Optical Physics 53, 115501 (2020)", "year": 2020, "link": "https://doi.org/10.1088/1361-6455/ab7881"},
     {"fy": 2020, "type": "peer", "title": "Nuclear magnetic resonance model of an entangled sensor under noise", "authors": "Le Bin Ho, Yuichiro Matsuzaki, Masayuki Matsuzaki, Yasushi Kondo", "venue": "Journal of the Physical Society of Japan 89, 054001 (2020)", "year": 2020, "link": "https://doi.org/10.7566/JPSJ.89.054001"},
@@ -204,6 +208,8 @@
   function pubRow(p){
     const badge = p.type==='peer'
       ? '<span class="badge peer">Peer&#8209;reviewed</span>'
+      : p.type==='book'
+      ? '<span class="badge book">Book</span>'
       : '<span class="badge preprint">Preprint</span>';
     const venue = p.link
       ? '<a href="'+esc(p.link)+'" target="_blank" rel="noopener noreferrer">'+(esc(p.venue)||esc(p.link))+'</a>'
